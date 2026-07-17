@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:se7ty/screens/homepage.dart';
 import 'package:se7ty/screens/signup.dart';
 
 class LoginPage extends StatefulWidget {
@@ -27,11 +26,9 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> login() async {
-    if (!formKey.currentState!.validate())
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => HomePage()),
-      );
+    if (!formKey.currentState!.validate()) {
+      return;
+    }
 
     setState(() {
       loading = true;
@@ -66,14 +63,18 @@ class _LoginPageState extends State<LoginPage> {
           message = e.message ?? "Login failed.";
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(message)));
+      }
     }
 
-    setState(() {
-      loading = false;
-    });
+    if (mounted) {
+      setState(() {
+        loading = false;
+      });
+    }
   }
 
   Future<void> resetPassword() async {
