@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:se7ty/screens/onboarding.dart';
 import 'package:se7ty/screens/signup.dart';
 
 class LoginPage extends StatefulWidget {
@@ -27,7 +28,10 @@ class _LoginPageState extends State<LoginPage> {
 
   Future<void> login() async {
     if (!formKey.currentState!.validate()) {
-      return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => OnboardingScreen()),
+      );
     }
 
     setState(() {
@@ -39,6 +43,10 @@ class _LoginPageState extends State<LoginPage> {
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
+
+      if (mounted) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      }
     } on FirebaseAuthException catch (e) {
       String message = "";
 

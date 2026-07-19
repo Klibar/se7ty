@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:se7ty/screens/homepage.dart';
+import 'package:se7ty/screens/main_navigation.dart';
 import 'package:se7ty/screens/splash.dart';
 import 'firebase_options.dart';
 
@@ -40,7 +40,7 @@ class AuthWrapper extends StatelessWidget {
         }
 
         if (snapshot.hasData) {
-          return const HomePage();
+          return const MainNavigation();
         }
 
         return Splash();

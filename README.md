@@ -1,5 +1,6 @@
 # se7ty
 
+![App Demo](assets/app.gif)
 A new Flutter project.
 
 ## Getting Started
