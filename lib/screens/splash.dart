@@ -12,7 +12,7 @@ class Splash extends StatefulWidget {
 class _SplashState extends State<Splash> {
   nav() async {
     await Future.delayed(const Duration(seconds: 3));
-    Navigator.pushReplacement(
+    Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => OnboardingScreen()),
     );
@@ -26,7 +26,6 @@ class _SplashState extends State<Splash> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     super.dispose();
   }
 

@@ -34,24 +34,20 @@ class _SignupPageState extends State<SignupPage> {
     });
 
     try {
-      UserCredential credential =
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
-        email: emailController.text.trim(),
-        password: passwordController.text.trim(),
-      );
+      UserCredential credential = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(
+            email: emailController.text.trim(),
+            password: passwordController.text.trim(),
+          );
 
-      await credential.user!.updateDisplayName(
-        nameController.text.trim(),
-      );
+      await credential.user!.updateDisplayName(nameController.text.trim());
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Account created successfully"),
-          ),
+          const SnackBar(content: Text("Account created successfully")),
         );
 
-        Navigator.pop(context);
+        Navigator.of(context).popUntil((route) => route.isFirst);
       }
     } on FirebaseAuthException catch (e) {
       String message;
@@ -73,9 +69,9 @@ class _SignupPageState extends State<SignupPage> {
           message = e.message ?? 'Something went wrong.';
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     }
 
     if (mounted) {
@@ -94,10 +90,7 @@ class _SignupPageState extends State<SignupPage> {
       hintText: hint,
       filled: true,
       fillColor: const Color(0xffEAF4FF),
-      prefixIcon: Icon(
-        icon,
-        color: Colors.teal,
-      ),
+      prefixIcon: Icon(icon, color: Colors.teal),
       suffixIcon: suffix,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(25),
@@ -117,10 +110,7 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-      ),
+      appBar: AppBar(elevation: 0, backgroundColor: Colors.transparent),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(25),
@@ -128,10 +118,7 @@ class _SignupPageState extends State<SignupPage> {
             key: formKey,
             child: Column(
               children: [
-                Image.asset(
-                  "assets/appicon.png",
-                  height: 150,
-                ),
+                Image.asset("assets/appicon.png", height: 150),
 
                 const SizedBox(height: 20),
 
@@ -148,10 +135,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 TextFormField(
                   controller: nameController,
-                  decoration: decoration(
-                    hint: "Full Name",
-                    icon: Icons.person,
-                  ),
+                  decoration: decoration(hint: "Full Name", icon: Icons.person),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Name required";
@@ -170,10 +154,7 @@ class _SignupPageState extends State<SignupPage> {
                 TextFormField(
                   controller: emailController,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: decoration(
-                    hint: "Email",
-                    icon: Icons.email,
-                  ),
+                  decoration: decoration(hint: "Email", icon: Icons.email),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Email required";
@@ -229,13 +210,11 @@ class _SignupPageState extends State<SignupPage> {
                   child: ElevatedButton(
                     onPressed: loading ? null : signUp,
                     child: loading
-                        ? const CircularProgressIndicator(
-                      color: Colors.white,
-                    )
+                        ? const CircularProgressIndicator(color: Colors.white)
                         : const Text(
-                      "Create Account",
-                      style: TextStyle(fontSize: 18),
-                    ),
+                            "Create Account",
+                            style: TextStyle(fontSize: 18),
+                          ),
                   ),
                 ),
 
@@ -251,9 +230,9 @@ class _SignupPageState extends State<SignupPage> {
                         Navigator.pop(context);
                       },
                       child: const Text("Login"),
-                    )
+                    ),
                   ],
-                )
+                ),
               ],
             ),
           ),
